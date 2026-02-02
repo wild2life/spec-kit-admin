@@ -3,6 +3,7 @@ import type { Linter } from 'eslint';
 import {
   command,
   comments,
+  disableds,
   ignores,
   importPluginConfig,
   javascript,
@@ -13,13 +14,14 @@ import {
   prettier,
   regexp,
   test,
+  turbo,
   typescript,
   unicorn,
   vue,
 } from './configs';
 import { customConfig } from './custom-config';
 
-type FlatConfig = Linter.FlatConfig;
+type FlatConfig = Linter.Config;
 
 type FlatConfigPromise =
   | FlatConfig
@@ -35,6 +37,7 @@ async function defineConfig(config: FlatConfig[] = []) {
     prettier(),
     typescript(),
     jsonc(),
+    disableds(),
     importPluginConfig(),
     node(),
     perfectionist(),
@@ -44,6 +47,7 @@ async function defineConfig(config: FlatConfig[] = []) {
     test(),
     regexp(),
     command(),
+    turbo(),
     ...customConfig,
     ...config,
   ];

@@ -1,0 +1,37 @@
+{
+  "create": "Create Rule",
+  "edit": "Edit Rule",
+  "deleteConfirm": "Confirm Delete",
+  "deleteConfirmMessage": "Are you sure you want to delete the rule for endpoint {0}?",
+  "createSuccess": "Rule created successfully",
+  "updateSuccess": "Rule updated successfully",
+  "deleteSuccess": "Rule deleted successfully",
+  "filters": {
+    "endpoint": "Endpoint",
+    "enabled": "Enabled Status"
+  },
+  "table": {
+    "id": "ID",
+    "endpoint": "Endpoint",
+    "enabled": "Enabled",
+    "createdAt": "Created At",
+    "updatedAt": "Updated At",
+    "actions": "Actions",
+    "description": "Description"
+  },
+  "form": {
+    "endpoint": "Endpoint",
+    "endpointPlaceholder": "Please select an endpoint",
+    "rules": "Rules",
+    "enabled": "Enabled"
+  },
+  "errors": {
+    "invalidJson": "Invalid JSON format",
+    "invalidRules": "Invalid rules format, must contain modifications array",
+    "endpointRequired": "Endpoint field is required",
+    "operationFailed": "Operation failed",
+    "deleteFailed": "Delete failed",
+    "accessDenied": "Access denied, system administrator role required",
+    "loadEnumsFailed": "Failed to load endpoint options"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "auth": {
+    "login": "Login",
+    "register": "Register",
+    "codeLogin": "Code Login",
+    "qrcodeLogin": "Qr Code Login",
+    "forgetPassword": "Forget Password",
+    "profile": "Profile",
+    "feishuLogin": "Feishu Login",
+    "feishuLoginError": "Feishu login failed, please try again",
+    "feishuLoginCancelled": "Feishu login cancelled"
+  },
+  "materialMasterData": {
+    "title": "Material Master Data",
+    "audits": "Review Log"
+  },
+  "bomMasterData": {
+    "title": "BOM Master Data",
+    "audits": "Review Log"
+  },
+  "incomingInspectionData": {
+    "title": "Incoming Inspection Data",
+    "audits": "Review Log"
+  },
+  "processRoute": {
+    "title": "Process Route",
+    "audits": "Review Log"
+  },
+  "stationFirstPassRate": {
+    "title": "Station First Pass Rate",
+    "audits": "Review Log"
+  },
+  "oeeTimeDetails": {
+    "title": "OEE Time Details",
+    "audits": "Review Log"
+  },
+  "processEquipment": {
+    "title": "Process Equipment",
+    "audits": "Review Log"
+  },
+  "productFirstPassRate": {
+    "title": "Product First Pass Rate",
+    "audits": "Review Log"
+  },
+  "oeeAchievementRate": {
+    "title": "OEE Achievement Rate",
+    "audits": "Review Log"
+  },
+  "supplierSinvData": {
+    "title": "Supplier Finished Product Inventory",
+    "audits": "Review Log"
+  },
+  "personnelQualification": {
+    "title": "Personnel Qualification Information",
+    "audits": "Review Log"
+  },
+  "attachmentData": {
+    "title": "Attachment Data",
+    "audits": "Review Log"
+  },
+  "supplierBasicInfo": {
+    "title": "Supplier Basic Information",
+    "audits": "Review Log"
+  },
+  "processControlQuality": {
+    "title": "Process Control Quality Data",
+    "audits": "Review Log"
+  },
+  "productionScheduling": {
+    "title": "Production Scheduling Data",
+    "audits": "Review Log"
+  },
+  "defectBusinessData": {
+    "title": "Defect Business Data",
+    "audits": "Review Log"
+  },
+  "purchaseOrderRisk": {
+    "title": "Purchase Order Risk Confirmation",
+    "audits": "Review Log"
+  },
+  "modificationRules": {
+    "title": "Rule Management",
+    "create": "Create Rule",
+    "edit": "Edit Rule"
+  },
+  "supplierConMmrp": {
+    "title": "Supplier Con Mmrp",
+    "audits": "Review Log"
+  },
+  "supplierConDate": {
+    "title": "Supplier Con Date",
+    "audits": "Review Log"
+  }
+}

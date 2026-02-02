@@ -1,0 +1,42 @@
+{
+  "filters": {
+    "user": "用户",
+    "status": "提交状态",
+    "timeRange": "时间范围"
+  },
+  "table": {
+    "id": "ID",
+    "userId": "用户ID",
+    "username": "用户名",
+    "status": "状态",
+    "endpoint": "端点",
+    "payload": "请求数据",
+    "response": "响应数据",
+    "createdAt": "创建时间",
+    "updatedAt": "更新时间",
+    "businessId": "事业部编号",
+    "businessName": "事业部",
+    "type": "数据类型",
+    "fileName": "文件名",
+    "fileUrl": "图文地址",
+    "supplierCode": "供应商代码",
+    "supplierName": "供应商名称",
+    "productionLineId": "产线代码",
+    "productionLineName": "产线名称",
+    "stationId": "工位代码",
+    "stationName": "工位名称",
+    "cheryProductNo": "奇瑞零件号",
+    "cheryProductName": "奇瑞零件名称",
+    "vendorProductNo": "供应商总成零件号",
+    "vendorProductName": "供应商总成零件名称",
+    "vendorProductSn": "供应商总成序列号",
+    "deviceId": "设备代码",
+    "deviceName": "设备名称",
+    "dateTime": "生成时间",
+    "createByUser": "创建人登录账号",
+    "dataSource": "数据来源",
+    "createTime": "创建时间",
+    "updateByUser": "更新人登录账号",
+    "updateTime": "更新时间"
+  }
+}

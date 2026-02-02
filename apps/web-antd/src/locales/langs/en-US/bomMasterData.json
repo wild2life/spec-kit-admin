@@ -1,0 +1,45 @@
+{
+  "title": "BOM Master Data",
+  "audits": "Review Log",
+  "filters": {
+    "user": "User",
+    "status": "Submission Status",
+    "timeRange": "Time Range"
+  },
+  "table": {
+    "id": "ID",
+    "user": "User",
+    "userId": "User ID",
+    "username": "Username",
+    "status": "Status",
+    "endpoint": "Endpoint",
+    "payload": "Payload",
+    "response": "Response",
+    "originalPayload": "Original Payload",
+    "modifiedPayload": "Modified Payload",
+    "createdAt": "Created At",
+    "updatedAt": "Updated At",
+    "actions": "Actions",
+    "bomCode": "BOM Code",
+    "bomName": "BOM Name",
+    "bomVersion": "BOM Version",
+    "materialUnit": "Material Unit",
+    "supplierCode": "Supplier Code",
+    "supplierName": "Supplier Name",
+    "cheryProductNo": "Chery Product No",
+    "dataUpdateTime": "Data Update Time",
+    "subMaterialCode": "Sub Material Code",
+    "subMaterialName": "Sub Material Name",
+    "subMaterialType": "Sub Material Type",
+    "subMaterialUnit": "Sub Material Unit",
+    "vendorProductNo": "Vendor Product No",
+    "cheryProductName": "Chery Product Name",
+    "subMaterialQuota": "Sub Material Quota",
+    "vendorProductName": "Vendor Product Name",
+    "vendorProductType": "Vendor Product Type"
+  },
+  "submitSuccess": "Submitted successfully",
+  "errors": {
+    "invalidJson": "Invalid JSON format"
+  }
+}

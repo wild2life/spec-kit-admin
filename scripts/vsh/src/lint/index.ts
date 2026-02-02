@@ -1,6 +1,6 @@
 import type { CAC } from 'cac';
 
-import { $ } from '@vben/node-utils';
+import { execaCommand } from '@vben/node-utils';
 
 interface LintCommandOptions {
   /**
@@ -10,21 +10,30 @@ interface LintCommandOptions {
 }
 
 async function runLint({ format }: LintCommandOptions) {
-  process.env.FORCE_COLOR = '3';
+  // process.env.FORCE_COLOR = '3';
+
   if (format) {
-    await $`stylelint "**/*.{vue,css,less.scss}" --cache --fix`;
-    await $`eslint . --cache --fix`;
-    await $`prettier . --write --cache`;
-    // await $`vsh publint --check`;
+    await execaCommand(`stylelint "**/*.{vue,css,less,scss}" --cache --fix`, {
+      stdio: 'inherit',
+    });
+    await execaCommand(`eslint . --cache --fix`, {
+      stdio: 'inherit',
+    });
+    await execaCommand(`prettier . --write --cache --log-level warn`, {
+      stdio: 'inherit',
+    });
     return;
   }
-
   await Promise.all([
-    $`eslint . --cache`,
-    // $`ls-lint`,
-    $`prettier . --ignore-unknown --check --cache`,
-    $`stylelint "**/*.{vue,css,less.scss}" --cache`,
-    // $`vsh publint --check`,
+    execaCommand(`eslint . --cache`, {
+      stdio: 'inherit',
+    }),
+    execaCommand(`prettier . --ignore-unknown --check --cache`, {
+      stdio: 'inherit',
+    }),
+    execaCommand(`stylelint "**/*.{vue,css,less,scss}" --cache`, {
+      stdio: 'inherit',
+    }),
   ]);
 }
 

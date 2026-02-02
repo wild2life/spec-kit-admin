@@ -1,0 +1,101 @@
+{
+  "auth": {
+    "login": "登录",
+    "register": "注册",
+    "codeLogin": "验证码登录",
+    "qrcodeLogin": "二维码登录",
+    "forgetPassword": "忘记密码",
+    "profile": "个人中心",
+    "feishuLogin": "飞书登录",
+    "feishuLoginError": "飞书登录失败，请稍后再试",
+    "feishuLoginCancelled": "已取消飞书登录"
+  },
+  "materialMasterData": {
+    "title": "物料主数据",
+    "audits": "审查日志"
+  },
+  "bomMasterData": {
+    "title": "BOM主数据",
+    "audits": "审查日志"
+  },
+  "incomingInspectionData": {
+    "title": "来料检验数据",
+    "audits": "审查日志",
+    "reviews": "人工审查"
+  },
+  "processRoute": {
+    "title": "工艺路线",
+    "audits": "审查日志"
+  },
+  "stationFirstPassRate": {
+    "title": "工位一次合格率",
+    "audits": "审查日志",
+    "reviews": "人工审查"
+  },
+  "oeeTimeDetails": {
+    "title": "OEE时间明细",
+    "audits": "审查日志"
+  },
+  "processEquipment": {
+    "title": "工艺装备",
+    "audits": "审查日志"
+  },
+  "productFirstPassRate": {
+    "title": "产品一次合格率",
+    "audits": "审查日志",
+    "reviews": "人工审查"
+  },
+  "oeeAchievementRate": {
+    "title": "OEE达成率",
+    "audits": "审查日志",
+    "reviews": "人工审查"
+  },
+  "supplierSinvData": {
+    "title": "供应商成品库存",
+    "audits": "审查日志"
+  },
+  "personnelQualification": {
+    "title": "人员资质信息",
+    "audits": "审查日志"
+  },
+  "attachmentData": {
+    "title": "附件类数据",
+    "audits": "审查日志"
+  },
+  "supplierBasicInfo": {
+    "title": "供应商基础信息",
+    "audits": "审查日志"
+  },
+  "processControlQuality": {
+    "title": "过程控制项质量数据",
+    "audits": "审查日志"
+  },
+  "productionScheduling": {
+    "title": "排产数据",
+    "audits": "审查日志"
+  },
+  "defectBusinessData": {
+    "title": "缺陷业务数据",
+    "audits": "审查日志"
+  },
+  "purchaseOrderRisk": {
+    "title": "采购订单风险确认",
+    "audits": "审查日志",
+    "reviews": "人工审查"
+  },
+  "modificationRules": {
+    "title": "规则管理",
+    "create": "创建规则",
+    "edit": "编辑规则"
+  },
+  "supplierConMmrp": {
+    "title": "M+6月物料需求计划风险明细",
+    "audits": "审查日志",
+    "reviews": "人工审查"
+  },
+  "supplierConDate": {
+    "title": "日物料需求计划风险确认",
+    "audits": "审查日志",
+    "reviews": "人工审查"
+  }
+}

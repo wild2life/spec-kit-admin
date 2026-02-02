@@ -1,0 +1,107 @@
+openapi: 3.0.0
+info:
+  title: Submit Reviews API (Shared)
+  version: 1.0.0
+  description: Shared API endpoint for submitting modified payload data across all 8 data modules
+
+servers:
+  - url: https://edi.imotion.ai/api/v1
+    description: Production server
+
+paths:
+  /edi/submit-reviews/{review_id}:
+    post:
+      summary: Submit modified payload for review
+      description: Submit modified payload data for any of the 8 data modules. This endpoint is shared across all modules.
+      operationId: submitReview
+      tags:
+        - Submit Reviews
+      parameters:
+        - name: review_id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Review record ID
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubmitReviewRequest'
+      responses:
+        '200':
+          description: Successful submission
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubmitReviewResponse'
+        '400':
+          description: Bad request (invalid JSON or payload)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Review record not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+    SubmitReviewRequest:
+      type: object
+      required:
+        - payload
+      properties:
+        payload:
+          type: object
+          description: Modified payload data (JSON object, module-specific structure)
+          additionalProperties: true
+
+    SubmitReviewResponse:
+      type: object
+      required:
+        - code
+        - data
+      properties:
+        code:
+          type: integer
+          description: Response code (0 for success)
+          example: 0
+        data:
+          type: object
+          description: Updated record data
+        message:
+          type: string
+          description: Response message
+
+    ErrorResponse:
+      type: object
+      required:
+        - code
+      properties:
+        code:
+          type: integer
+          description: Error code (non-zero)
+        message:
+          type: string
+          description: Error message
+        error:
+          type: string
+          description: Detailed error information
+

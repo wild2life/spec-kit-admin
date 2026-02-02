@@ -1,0 +1,33 @@
+{
+  "title": "Purchase Order Risk Confirmation",
+  "audits": "Review Log",
+  "reviews": "Manual Review",
+  "filters": {
+    "user": "User",
+    "status": "Submission Status",
+    "timeRange": "Time Range"
+  },
+  "table": {
+    "id": "ID",
+    "userId": "User ID",
+    "username": "Username",
+    "status": "Status",
+    "endpoint": "Endpoint",
+    "payload": "Payload",
+    "response": "Response",
+    "originalPayload": "Original Payload",
+    "modifiedPayload": "Modified Payload",
+    "createdAt": "Created At",
+    "updatedAt": "Updated At",
+    "supplierCode": "Supplier Code",
+    "purchaseOrder": "Purchase Order",
+    "serialNumber": "Serial Number",
+    "quantityMeet": "Quantity Meet",
+    "feedbackResults": "Feedback Results",
+    "ventureType": "Venture Type",
+    "ventureSpecific": "Venture Specific",
+    "measures": "Measures",
+    "actions": "Actions",
+    "edit": "Edit"
+  }
+}

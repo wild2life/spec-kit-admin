@@ -1,13 +1,25 @@
-import type { SupportLocale } from '@vben-core/typings';
+export type SupportedLanguagesType = 'en-US' | 'zh-CN';
 
-type ImportLocaleFn = () => Promise<{ default: Record<string, string> }>;
+export type ImportLocaleFn = () => Promise<{ default: Record<string, string> }>;
 
-interface LocaleSetupOptions {
+export type LoadMessageFn = (
+  lang: SupportedLanguagesType,
+) => Promise<Record<string, string> | undefined>;
+
+export interface LocaleSetupOptions {
   /**
    * Default language
    * @default zh-CN
    */
-  defaultLocale?: SupportLocale;
+  defaultLocale?: SupportedLanguagesType;
+  /**
+   * Load message function
+   * @param lang
+   * @returns
+   */
+  loadMessages?: LoadMessageFn;
+  /**
+   * Whether to warn when the key is not found
+   */
+  missingWarn?: boolean;
 }
-
-export type { ImportLocaleFn, LocaleSetupOptions, SupportLocale };

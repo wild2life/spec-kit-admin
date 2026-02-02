@@ -1,0 +1,51 @@
+{
+  "title": "System Management",
+  "common": {
+    "create": "Create",
+    "delete": "Delete",
+    "operation": {
+      "create": "Create",
+      "add": "Add {0}",
+      "remove": "Remove {0}"
+    },
+    "actionTitle": {
+      "remove": "Remove"
+    },
+    "actionMessage": {
+      "removing": "Removing {0}...",
+      "removeSuccess": "{0} removed successfully",
+      "deleteConfirm": "Are you sure to delete?",
+      "removeConfirm": "Are you sure to remove {0}?"
+    }
+  },
+  "role": {
+    "title": "Role Management",
+    "list": "Role List",
+    "name": "Role",
+    "roleName": "Role Name",
+    "id": "ID",
+    "status": "Status",
+    "remark": "Remark",
+    "createTime": "Created At",
+    "operation": "Actions",
+    "permissions": "Permissions",
+    "setPermissions": "Authorize",
+    "authorizationMenu": "Authorization Menu",
+    "userManagement": "User Management"
+  },
+  "user": {
+    "title": "User Management",
+    "name": "User",
+    "nickname": "Username",
+    "list": "User List",
+    "roleManagement": "Role Management"
+  },
+  "api": {
+    "title": "API Management",
+    "list": "API List",
+    "grp": "Group",
+    "path": "Endpoint",
+    "permission": "Operation Permission",
+    "method": "Method"
+  }
+}

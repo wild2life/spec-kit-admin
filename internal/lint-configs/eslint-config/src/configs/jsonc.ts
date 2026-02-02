@@ -1,9 +1,11 @@
 import type { Linter } from 'eslint';
 
-export async function jsonc(): Promise<Linter.FlatConfig[]> {
+import { interopDefault } from '../util';
+
+export async function jsonc(): Promise<Linter.Config[]> {
   const [pluginJsonc, parserJsonc] = await Promise.all([
-    import('eslint-plugin-jsonc'),
-    import('jsonc-eslint-parser'),
+    interopDefault(import('eslint-plugin-jsonc')),
+    interopDefault(import('jsonc-eslint-parser')),
   ] as const);
 
   return [
@@ -49,7 +51,7 @@ export async function jsonc(): Promise<Linter.FlatConfig[]> {
   ];
 }
 
-function sortPackageJson(): Linter.FlatConfig {
+function sortPackageJson(): Linter.Config {
   return {
     files: ['**/package.json'],
     rules: {
@@ -64,21 +66,20 @@ function sortPackageJson(): Linter.FlatConfig {
         'error',
         {
           order: [
-            'publisher',
             'name',
             'version',
-            'private',
             'description',
-            'displayName',
-            'type',
-            'author',
-            'license',
-            'funding',
-            'homepage',
-            'repository',
-            'bugs',
+            'private',
             'keywords',
+            'homepage',
+            'bugs',
+            'repository',
+            'license',
+            'author',
+            'contributors',
             'categories',
+            'funding',
+            'type',
             'scripts',
             'files',
             'sideEffects',
@@ -129,7 +130,7 @@ function sortPackageJson(): Linter.FlatConfig {
   };
 }
 
-function sortTsconfig(): Linter.FlatConfig {
+function sortTsconfig(): Linter.Config {
   return {
     files: [
       '**/tsconfig.json',

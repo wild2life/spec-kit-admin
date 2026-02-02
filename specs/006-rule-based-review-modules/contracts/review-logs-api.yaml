@@ -1,0 +1,204 @@
+openapi: 3.0.0
+info:
+  title: Review Logs API
+  version: 1.0.0
+  description: Unified API for retrieving review log (audit) records from all data modules. All modules use the pattern /edi/{endpoint}/audits
+
+servers:
+  - url: https://edi.imotion.ai/api/v1
+    description: Production server
+
+paths:
+  /edi/{endpoint}/audits:
+    get:
+      summary: Get review log records for a module
+      description: Retrieve paginated list of review log records for the specified module endpoint with filtering support
+      operationId: getReviewLogRecords
+      tags:
+        - Review Logs
+      parameters:
+        - name: endpoint
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Module endpoint identifier (e.g., supplierEmployee, supplierProAttachmentData, supplierInfo, supplierProCps, supplierProScheduling, supplierProFlaw, supplierConPo, supplierProMaterialData, supplierBom, etc.)
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+          description: Page number (1-based)
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+          description: Number of records per page
+        - name: user_id
+          in: query
+          required: false
+          schema:
+            type: integer
+          description: Filter by user ID
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [success, failure]
+          description: Filter by submission status
+        - name: created_at_from
+          in: query
+          required: false
+          schema:
+            type: string
+            pattern: '^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$'
+          description: Filter records created from this date/time (YYYY-MM-DD HH:mm:ss)
+        - name: created_at_to
+          in: query
+          required: false
+          schema:
+            type: string
+            pattern: '^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$'
+          description: Filter records created up to this date/time (YYYY-MM-DD HH:mm:ss)
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewLogResponse'
+        '400':
+          description: Bad request (invalid parameters)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+    ReviewLogResponse:
+      type: object
+      required:
+        - total
+        - list
+      properties:
+        total:
+          type: integer
+          description: Total number of records matching filter
+          minimum: 0
+          example: 100
+        list:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReviewLogRecord'
+
+    ReviewLogRecord:
+      type: object
+      required:
+        - id
+        - user_id
+        - user
+        - status
+        - endpoint
+        - payload
+        - response
+        - created_at
+        - updated_at
+      properties:
+        id:
+          type: integer
+          description: Unique identifier for the record
+          example: 835
+        user_id:
+          type: integer
+          description: ID of user who submitted/created the record
+          example: 1
+        user:
+          type: object
+          description: User information
+          required:
+            - username
+          properties:
+            id:
+              type: integer
+            username:
+              type: string
+              example: "john_doe"
+            nickname:
+              type: string
+              example: "John Doe"
+        status:
+          type: string
+          enum: [success, failure]
+          description: Submission status
+          example: "success"
+        endpoint:
+          type: string
+          description: API endpoint identifier
+          example: "supplierBom"
+        payload:
+          type: object
+          description: Request data payload (module-specific structure)
+          required:
+            - list
+            - total
+          properties:
+            list:
+              type: array
+              description: Array of data items for table view
+              items:
+                type: object
+                additionalProperties: true
+            total:
+              type: integer
+              description: Total count
+              example: 8
+          additionalProperties: true
+        response:
+          type: object
+          description: Response data from the system
+          additionalProperties: true
+        created_at:
+          type: string
+          format: date-time
+          description: ISO 8601 timestamp when record was created
+          example: "2025-12-11T10:12:27Z"
+        updated_at:
+          type: string
+          format: date-time
+          description: ISO 8601 timestamp when record was last updated
+          example: "2025-12-11T10:12:27Z"
+
+    ErrorResponse:
+      type: object
+      required:
+        - code
+      properties:
+        code:
+          type: integer
+          description: Error code (non-zero)
+        message:
+          type: string
+          description: Error message
+        error:
+          type: string
+          description: Detailed error information

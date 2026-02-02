@@ -1,0 +1,338 @@
+[
+  {
+    "id": "1",
+    "status": "1",
+    "type": "menu",
+    "meta": {
+      "icon": "lucide:layout-dashboard",
+      "title": "page.dashboard.workspace"
+    }
+  },
+  {
+    "id": "2",
+    "status": "1",
+    "type": "menu",
+    "meta": {
+      "title": "task.title",
+      "icon": "ant-design:ci-circle-filled"
+    },
+    "children": [
+      {
+        "id": "204",
+        "pid": "2",
+        "status": "1",
+        "type": "button",
+        "path": "/api/v1/build-tasks*",
+        "method": "GET",
+        "permission": "read",
+        "meta": {
+          "title": "common.operation.list"
+        }
+      },
+      {
+        "id": "201",
+        "pid": "2",
+        "status": "1",
+        "type": "button",
+        "path": "/api/v1/build-tasks",
+        "method": "POST",
+        "permission": "create",
+        "meta": {
+          "title": "common.operation.create"
+        }
+      },
+      {
+        "id": "202",
+        "pid": "2",
+        "status": "1",
+        "type": "button",
+        "path": "/api/v1/build-tasks/:id",
+        "method": "PUT",
+        "permission": "update",
+        "meta": {
+          "title": "common.operation.edit"
+        }
+      },
+      {
+        "id": "203",
+        "pid": "2",
+        "status": "1",
+        "type": "button",
+        "path": "/api/v1/build-tasks/:id/cancel",
+        "method": "DELETE",
+        "permission": "cancel",
+        "meta": {
+          "title": "common.operation.cancel"
+        }
+      }
+    ]
+  },
+  {
+    "id": "3",
+    "meta": {
+      "icon": "carbon:template",
+      "title": "template.title"
+    },
+    "status": "1",
+    "type": "catalog",
+    "children": [
+      {
+        "id": "301",
+        "pid": "3",
+        "status": "1",
+        "type": "menu",
+        "meta": {
+          "icon": "carbon:menu",
+          "title": "template.group.title"
+        },
+        "children": [
+          {
+            "id": "30_104",
+            "pid": "301",
+            "status": "1",
+            "type": "button",
+            "path": "/api/v1/build-template-groups*",
+            "method": "GET",
+            "permission": "read",
+            "meta": {
+              "title": "common.operation.list"
+            }
+          },
+          {
+            "id": "30_101",
+            "pid": "301",
+            "status": "1",
+            "type": "button",
+            "path": "/api/v1/build-template-groups",
+            "method": "POST",
+            "permission": "create",
+            "meta": {
+              "title": "common.operation.create"
+            }
+          },
+          {
+            "id": "30_102",
+            "pid": "301",
+            "status": "1",
+            "type": "button",
+            "path": "/api/v1/build-template-groups/:id",
+            "method": "PUT",
+            "permission": "update",
+            "meta": {
+              "title": "common.operation.edit"
+            }
+          },
+          {
+            "id": "30_103",
+            "pid": "301",
+            "status": "1",
+            "type": "button",
+            "path": "/api/v1/build-template-groups/:id",
+            "method": "DELETE",
+            "permission": "delete",
+            "meta": {
+              "title": "common.delete"
+            }
+          }
+        ]
+      },
+      {
+        "id": "302",
+        "pid": "3",
+        "status": "1",
+        "type": "menu",
+        "meta": {
+          "icon": "carbon:menu",
+          "title": "template.single.title"
+        },
+        "children": [
+          {
+            "id": "30_204",
+            "pid": "302",
+            "status": "1",
+            "type": "button",
+            "path": "/api/v1/build-templates*",
+            "method": "GET",
+            "permission": "read",
+            "meta": {
+              "title": "common.operation.list"
+            }
+          },
+          {
+            "id": "30_201",
+            "pid": "302",
+            "status": "1",
+            "type": "button",
+            "path": "/api/v1/build-templates",
+            "method": "POST",
+            "permission": "create",
+            "meta": {
+              "title": "common.operation.create"
+            }
+          },
+          {
+            "id": "30_202",
+            "pid": "302",
+            "status": "1",
+            "type": "button",
+            "path": "/api/v1/build-templates/:id",
+            "method": "PUT",
+            "permission": "update",
+            "meta": {
+              "title": "common.operation.edit"
+            }
+          },
+          {
+            "id": "30_203",
+            "pid": "302",
+            "status": "1",
+            "type": "button",
+            "path": "/api/v1/build-templates/:id",
+            "method": "DELETE",
+            "permission": "delete",
+            "meta": {
+              "title": "common.delete"
+            }
+          },
+          {
+            "id": "30_205",
+            "pid": "302",
+            "status": "1",
+            "type": "button",
+            "path": "/api/v1/build-tasks/create-by-template",
+            "method": "POST",
+            "permission": "create_by_template",
+            "meta": {
+              "title": "template.single.createTask"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "999",
+    "meta": {
+      "icon": "carbon:settings",
+      "title": "system.title"
+    },
+    "status": "1",
+    "type": "catalog",
+    "children": [
+      {
+        "id": "99_901",
+        "pid": "999",
+        "path": "/api/v1/roles*",
+        "method": "GET",
+        "permission": "read",
+        "status": "1",
+        "type": "menu",
+        "meta": {
+          "icon": "carbon:menu",
+          "title": "system.role.title"
+        },
+        "children": [
+          {
+            "id": "9_990_104",
+            "pid": "99_901",
+            "status": "1",
+            "type": "button",
+            "path": "/api/v1/roles*",
+            "method": "GET",
+            "permission": "read",
+            "meta": {
+              "title": "common.operation.list"
+            }
+          },
+          {
+            "id": "9_990_101",
+            "pid": "99_901",
+            "status": "1",
+            "type": "button",
+            "path": "/api/v1/roles",
+            "method": "POST",
+            "permission": "create",
+            "meta": {
+              "title": "common.operation.create"
+            }
+          },
+          {
+            "id": "9_990_102",
+            "pid": "99_901",
+            "status": "1",
+            "type": "button",
+            "path": "/api/v1/roles/:id/permissions",
+            "method": "PUT",
+            "permission": "update_permissions",
+            "meta": {
+              "title": "common.operation.edit"
+            }
+          },
+          {
+            "id": "9_990_103",
+            "pid": "99_901",
+            "status": "1",
+            "type": "button",
+            "path": "/api/v1/roles/:id",
+            "method": "DELETE",
+            "permission": "delete",
+            "meta": {
+              "title": "common.delete"
+            }
+          },
+          {
+            "id": "9_990_104",
+            "pid": "99_901",
+            "status": "1",
+            "type": "button",
+            "path": "/api/v1/users/:id/roles",
+            "method": "PUT",
+            "permission": "update_roles",
+            "meta": {
+              "title": "system.role.userManagement"
+            }
+          }
+        ]
+      },
+      {
+        "id": "99_902",
+        "pid": "999",
+        "path": "/api/v1/users*",
+        "method": "GET",
+        "permission": "read",
+        "status": "1",
+        "type": "menu",
+        "meta": {
+          "icon": "carbon:menu",
+          "title": "system.user.title"
+        },
+        "children": [
+          {
+            "id": "9_990_201",
+            "pid": "99_902",
+            "status": "1",
+            "path": "/api/v1/users*",
+            "method": "GET",
+            "type": "button",
+            "permission": "read",
+            "meta": {
+              "title": "common.operation.list"
+            }
+          },
+          {
+            "id": "9_990_202",
+            "pid": "99_902",
+            "status": "1",
+            "type": "button",
+            "path": "/api/v1/users/:id/roles",
+            "method": "PUT",
+            "permission": "update_roles",
+            "meta": {
+              "title": "system.user.roleManagement"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

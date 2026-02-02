@@ -1,0 +1,129 @@
+openapi: 3.0.3
+info:
+  title: Feishu Login API
+  description: API contract for Feishu third-party authentication
+  version: 1.0.0
+servers:
+  - url: https://edi.imotion.ai/api/v1
+    description: Production server
+  - url: http://localhost:{port}/api/v1
+    description: Development server
+
+paths:
+  /feishu-login:
+    post:
+      summary: Exchange Feishu authorization code for access token
+      description: |
+        Exchanges the OAuth authorization code received from Feishu for an access token.
+        The backend validates the code with Feishu's token endpoint and returns an access token
+        that can be used for authenticated API requests.
+      operationId: feishuLogin
+      tags:
+        - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeishuLoginRequest'
+            example:
+              code: "authorization_code_from_feishu"
+      responses:
+        '200':
+          description: Successful authentication
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+              example:
+                code: 0
+                data:
+                  accessToken: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+                message: "Login successful"
+        '400':
+          description: Bad request - invalid or missing code
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                code: 400
+                error: "Invalid authorization code"
+                message: "The provided authorization code is invalid or has expired"
+        '401':
+          description: Unauthorized - code validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                code: 401
+                error: "Authentication failed"
+                message: "Failed to validate authorization code with Feishu"
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                code: 500
+                error: "Internal server error"
+                message: "An error occurred while processing the request"
+
+components:
+  schemas:
+    FeishuLoginRequest:
+      type: object
+      required:
+        - code
+      properties:
+        code:
+          type: string
+          description: OAuth authorization code received from Feishu redirect
+          example: "authorization_code_from_feishu"
+      additionalProperties: false
+
+    LoginResponse:
+      type: object
+      required:
+        - code
+        - data
+      properties:
+        code:
+          type: integer
+          description: Response code (0 for success)
+          example: 0
+        data:
+          type: object
+          required:
+            - accessToken
+          properties:
+            accessToken:
+              type: string
+              description: JWT access token for authenticated requests
+              example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+        message:
+          type: string
+          description: Optional success message
+          example: "Login successful"
+
+    ErrorResponse:
+      type: object
+      required:
+        - code
+        - error
+      properties:
+        code:
+          type: integer
+          description: HTTP status code
+          example: 400
+        error:
+          type: string
+          description: Error type or code
+          example: "Invalid authorization code"
+        message:
+          type: string
+          description: Human-readable error message
+          example: "The provided authorization code is invalid or has expired"
+

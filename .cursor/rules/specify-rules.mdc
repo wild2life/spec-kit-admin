@@ -1,0 +1,45 @@
+# edi_web Development Guidelines
+
+Auto-generated from all feature plans. Last updated: 2025-12-04
+
+## Active Technologies
+- TypeScript 5.x, Vue 3.x + Vue 3 Composition API, ant-design-vue, Vue Router, @vben/request, Pinia (002-feishu-auth)
+- Browser localStorage/sessionStorage for OAuth state (if needed), backend session management (002-feishu-auth)
+- TypeScript 5.x, Vue 3.x + Vite, Vue 3 Composition API, Nitro (for mock service), @vben/request (003-backend-integration)
+- Environment variables (`.env.development`, `.env.production`) (003-backend-integration)
+- localStorage for theme preference persistence (001-json-editor)
+- N/A (data fetched from external API) (005-additional-data-modules)
+- TypeScript 5.x (strict mode), Vue 3 with Composition API (001-json-editor)
+- TypeScript 5.9.3, Vue 3.5.24 + Vue 3 Composition API, ant-design-vue, Vben UI components (VbenForm, VbenDrawer, useVbenVxeGrid), Vue Router, Pinia (006-rule-based-review-modules)
+- Backend API (RESTful endpoints), no direct database access from frontend (006-rule-based-review-modules)
+- TypeScript 5.x (strict mode), Vue 3 with Composition API + Vue 3, ant-design-vue, Vben Admin framework, vue3-json-editor, VxeTable (001-optimize-audit-modules)
+- N/A (frontend-only refactoring) (001-optimize-audit-modules)
+- TypeScript 5.x, Vue 3.4+ with Composition API + Vue 3, ant-design-vue, Vben Admin framework, VxeTable, vue3-json-editor (007-supplier-review-modules)
+- N/A (frontend-only feature, data fetched from MES API) (007-supplier-review-modules)
+- N/A (form data submitted via API, no local persistence) (008-mmrp-form-editor)
+
+- TypeScript 5.x (strict mode), Vue 3.x with Composition API (001-material-master-data)
+
+## Project Structure
+
+```text
+src/
+tests/
+```
+
+## Commands
+
+npm test && npm run lint
+
+## Code Style
+
+TypeScript 5.x (strict mode), Vue 3.x with Composition API: Follow standard conventions
+
+## Recent Changes
+- 008-mmrp-form-editor: Added TypeScript 5.x (strict mode), Vue 3.x with Composition API
+- 007-supplier-review-modules: Added TypeScript 5.x, Vue 3.4+ with Composition API + Vue 3, ant-design-vue, Vben Admin framework, VxeTable, vue3-json-editor
+- 007-supplier-review-modules: Added [if applicable, e.g., PostgreSQL, CoreData, files or N/A]
+
+
+<!-- MANUAL ADDITIONS START -->
+<!-- MANUAL ADDITIONS END -->

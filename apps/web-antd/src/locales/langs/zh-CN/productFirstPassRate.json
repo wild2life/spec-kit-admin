@@ -1,0 +1,53 @@
+{
+  "title": "产品一次合格率",
+  "audits": "审查日志",
+  "reviews": "人工审查",
+  "filters": {
+    "user": "用户",
+    "status": "提交状态",
+    "timeRange": "时间范围"
+  },
+  "table": {
+    "id": "ID",
+    "user": "用户",
+    "userId": "用户ID",
+    "username": "用户名",
+    "status": "状态",
+    "endpoint": "端点",
+    "payload": "请求数据",
+    "response": "响应数据",
+    "originalPayload": "原始数据",
+    "modifiedPayload": "修改数据",
+    "createdAt": "创建时间",
+    "updatedAt": "更新时间",
+    "actions": "操作",
+    "edit": "编辑",
+    "plantId": "工厂代码",
+    "plantName": "工厂名称",
+    "workShift": "班次",
+    "testResult": "测试结果",
+    "workshopId": "车间代码",
+    "supplierCode": "供应商代码",
+    "supplierName": "供应商名称",
+    "workshopName": "车间名称",
+    "manufactureNo": "生产工单号",
+    "cheryProductNo": "奇瑞零件号",
+    "productBatchNo": "生产批次号",
+    "defectiveNumber": "不合格数",
+    "statisticalTime": "生产日期",
+    "vendorProductNo": "供应商总成零件号",
+    "workOrderNumber": "批次计划数量",
+    "acceptableNumber": "合格数",
+    "cheryProductName": "奇瑞零件名称",
+    "productionLineId": "产线代码",
+    "vendorProductName": "供应商总成零件名称",
+    "productionLineName": "产线名称",
+    "oncePassRateTagValue": "一次合格率标签值",
+    "oncePassRateRealValue": "一次合格率",
+    "dateTime": "值统计时间"
+  },
+  "submitSuccess": "提交成功",
+  "errors": {
+    "invalidJson": "无效的 JSON 格式"
+  }
+}

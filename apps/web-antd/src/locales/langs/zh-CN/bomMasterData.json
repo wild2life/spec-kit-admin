@@ -1,0 +1,45 @@
+{
+  "title": "BOM主数据",
+  "audits": "审查日志",
+  "filters": {
+    "user": "用户",
+    "status": "提交状态",
+    "timeRange": "时间范围"
+  },
+  "table": {
+    "id": "ID",
+    "user": "用户",
+    "userId": "用户ID",
+    "username": "用户名",
+    "status": "状态",
+    "endpoint": "端点",
+    "payload": "请求数据",
+    "response": "响应数据",
+    "originalPayload": "原始数据",
+    "modifiedPayload": "修改数据",
+    "createdAt": "创建时间",
+    "updatedAt": "更新时间",
+    "actions": "操作",
+    "bomCode": "BOM编码",
+    "bomName": "BOM名称",
+    "bomVersion": "BOM版本",
+    "materialUnit": "父件单位",
+    "supplierCode": "供应商代码",
+    "supplierName": "供应商名称",
+    "cheryProductNo": "奇瑞零件号",
+    "dataUpdateTime": "BOM变更时间",
+    "subMaterialCode": "子件编码",
+    "subMaterialName": "子件名称",
+    "subMaterialType": "子件类型",
+    "subMaterialUnit": "子件单位",
+    "vendorProductNo": "供应商父件编码",
+    "cheryProductName": "奇瑞零件名称",
+    "subMaterialQuota": "子件用量",
+    "vendorProductName": "供应商父件名称",
+    "vendorProductType": "父件类型"
+  },
+  "submitSuccess": "提交成功",
+  "errors": {
+    "invalidJson": "无效的 JSON 格式"
+  }
+}

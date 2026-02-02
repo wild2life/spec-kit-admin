@@ -1,0 +1,285 @@
+openapi: 3.0.0
+info:
+  title: Product First Pass Rate - Manual Review API
+  version: 1.0.0
+  description: API for retrieving invalid Product First Pass Rate records requiring manual review
+
+servers:
+  - url: https://edi.imotion.ai/api/v1
+    description: Production server
+
+paths:
+  /edi/supplierProFirstPassyield/reviews:
+    get:
+      summary: Get invalid Product First Pass Rate records for manual review
+      description: Retrieve paginated list of invalid Product First Pass Rate records with filtering support. Only records with status "pending" or "rejected" are returned by default.
+      operationId: getProductFirstPassRateReviewRecords
+      tags:
+        - Product First Pass Rate
+      parameters:
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+          description: Page number (1-based)
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+          description: Number of records per page
+        - name: user_id
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Filter by user ID
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [pending, approved, rejected, submitted, corrected]
+          description: Filter by submission status (further filters the default pending/rejected results)
+        - name: created_at_from
+          in: query
+          required: false
+          schema:
+            type: string
+            pattern: '^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$'
+          description: Filter records created from this date/time (YYYY-MM-DD HH:mm:ss)
+        - name: created_at_to
+          in: query
+          required: false
+          schema:
+            type: string
+            pattern: '^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$'
+          description: Filter records created up to this date/time (YYYY-MM-DD HH:mm:ss)
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewResponse'
+        '400':
+          description: Bad request (invalid parameters)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+    ReviewResponse:
+      type: object
+      required:
+        - code
+        - data
+      properties:
+        code:
+          type: integer
+          description: Response code (0 for success)
+          example: 0
+        data:
+          $ref: '#/components/schemas/ReviewData'
+        message:
+          type: string
+          description: Response message
+          example: 'ok'
+        error:
+          type: string
+          nullable: true
+          description: Error message (if code !== 0)
+
+    ReviewData:
+      type: object
+      required:
+        - list
+        - total
+      properties:
+        list:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductFirstPassRateRecord'
+        total:
+          type: integer
+          description: Total number of records matching filter
+          minimum: 0
+
+    ProductFirstPassRateRecord:
+      type: object
+      required:
+        - id
+        - user_id
+        - endpoint
+        - status
+        - original_payload
+        - created_at
+      properties:
+        id:
+          oneOf:
+            - type: string
+            - type: integer
+          description: Unique identifier for the record
+        user_id:
+          oneOf:
+            - type: string
+            - type: integer
+          description: ID of user who submitted/created the record
+        user:
+          type: object
+          required:
+            - id
+          description: User information
+          properties:
+            id:
+              oneOf:
+                - type: string
+                - type: integer
+            username:
+              type: string
+            nickname:
+              type: string
+        endpoint:
+          type: string
+          description: API endpoint identifier
+          example: 'supplierProFirstPassyield'
+        status:
+          type: string
+          enum: [pending, approved, rejected, submitted, corrected]
+          description: Current submission status
+        original_payload:
+          $ref: '#/components/schemas/ProductFirstPassRatePayload'
+        modified_payload:
+          $ref: '#/components/schemas/ProductFirstPassRatePayload'
+          description: User-modified data (optional, present after editing)
+        response:
+          type: object
+          description: Response data from downstream system
+          additionalProperties: true
+        created_at:
+          type: string
+          description: ISO 8601 timestamp of record creation (format: YYYY-MM-DD HH:mm:ss)
+          pattern: '^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$'
+        updated_at:
+          type: string
+          description: ISO 8601 timestamp of last update (format: YYYY-MM-DD HH:mm:ss)
+          pattern: '^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$'
+        review_comment:
+          type: string
+          description: Review comment
+        reason:
+          type: string
+          description: Reason for validation failure or status change
+
+    ProductFirstPassRatePayload:
+      type: object
+      description: Product First Pass Rate specific payload structure
+      additionalProperties: true
+      properties:
+        plantId:
+          type: string
+          description: 工厂代码
+        plantName:
+          type: string
+          description: 工厂名称
+        workShift:
+          type: string
+          description: 班次
+        testResult:
+          type: string
+          description: 测试结果
+        workshopId:
+          type: string
+          description: 车间代码
+        supplierCode:
+          type: string
+          description: 供应商代码
+        supplierName:
+          type: string
+          description: 供应商名称
+        workshopName:
+          type: string
+          description: 车间名称
+        manufactureNo:
+          type: string
+          description: 生产工单号
+        cheryProductNo:
+          type: string
+          description: 奇瑞零件号
+        productBatchNo:
+          type: string
+          description: 生产批次号
+        defectiveNumber:
+          type: number
+          description: 不合格数
+        statisticalTime:
+          type: string
+          description: 生产日期
+        vendorProductNo:
+          type: string
+          description: 供应商总成零件号
+        workOrderNumber:
+          type: number
+          description: 批次计划数量
+        acceptableNumber:
+          type: number
+          description: 合格数
+        cheryProductName:
+          type: string
+          description: 奇瑞零件名称
+        productionLineId:
+          type: string
+          description: 产线代码
+        vendorProductName:
+          type: string
+          description: 供应商总成零件名称
+        productionLineName:
+          type: string
+          description: 产线名称
+        oncePassRateTagValue:
+          type: number
+          description: 一次合格率标签值
+        oncePassRateRealValue:
+          type: number
+          description: 一次合格率
+        list:
+          type: array
+          items:
+            type: object
+          description: Array of items (if payload contains list structure for table view)
+
+    ErrorResponse:
+      type: object
+      required:
+        - code
+      properties:
+        code:
+          type: integer
+          description: Error code (non-zero)
+        message:
+          type: string
+          description: Error message
+        error:
+          type: string
+          description: Detailed error information
+

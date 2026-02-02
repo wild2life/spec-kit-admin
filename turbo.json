@@ -13,16 +13,37 @@
     "scripts/*/src/**/*.json"
   ],
   "globalEnv": ["NODE_ENV"],
-  "pipeline": {
+  "tasks": {
     "build": {
+      "dependsOn": ["^build"],
+      "outputs": [
+        "dist/**",
+        "dist.zip",
+        ".vitepress/dist.zip",
+        ".vitepress/dist/**"
+      ]
+    },
+    "preview": {
       "dependsOn": ["^build"],
       "outputs": ["dist/**"]
     },
-    "stub": {},
+    "build:analyze": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"]
+    },
+    "@vben/backend-mock#build": {
+      "dependsOn": ["^build"],
+      "outputs": [".nitro/**", ".output/**"]
+    },
+    "test:e2e": {},
     "dev": {
+      "dependsOn": [],
+      "outputs": [],
       "cache": false,
       "persistent": true
     },
-    "typecheck": {}
+    "typecheck": {
+      "outputs": []
+    }
   }
 }

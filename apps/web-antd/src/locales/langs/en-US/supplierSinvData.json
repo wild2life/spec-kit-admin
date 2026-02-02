@@ -1,0 +1,41 @@
+{
+  "title": "Supplier Finished Product Inventory",
+  "audits": "Review Log",
+  "filters": {
+    "user": "User",
+    "status": "Submission Status",
+    "timeRange": "Time Range"
+  },
+  "table": {
+    "id": "ID",
+    "user": "User",
+    "userId": "User ID",
+    "username": "Username",
+    "status": "Status",
+    "endpoint": "Endpoint",
+    "payload": "Payload",
+    "response": "Response",
+    "originalPayload": "Original Payload",
+    "modifiedPayload": "Modified Payload",
+    "createdAt": "Created At",
+    "updatedAt": "Updated At",
+    "actions": "Actions",
+    "dataUpdateTime": "Inventory Time",
+    "inventoryStatus": "Inventory Status",
+    "materialCode": "Part Number",
+    "materialDescription": "Part Name",
+    "materialType": "Part Type",
+    "productionCycle": "Production/Procurement Cycle",
+    "quantityCurrent": "Current Inventory Quantity",
+    "quantityPlan": "In-transit Quantity",
+    "safetyStock": "Safety Stock",
+    "supplierBatch": "Batch Number",
+    "supplierCode": "Supplier Code",
+    "supplierName": "Supplier Name",
+    "supplieryxqDate": "Expiration Date"
+  },
+  "submitSuccess": "Submitted successfully",
+  "errors": {
+    "invalidJson": "Invalid JSON format"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "code": 200,
+  "msg": "OK",
+  "data": {
+    "total": 1,
+    "list": [
+      {
+        "payload": {
+          "batchNo": "",
+          "total": 1,
+          "pageSize": 1000,
+          "pageNum": 1,
+          "list": [
+            {
+              "supplierCode": "",
+              "releaseEdition": "",
+              "materialCode": "",
+              "plantId": "",
+              "feedbackResults": "",
+              "ventureType": "",
+              "ventureSpecific": "",
+              "measures": "",
+              "startDate": "",
+              "quantityMeet1": 1,
+              "quantityMeet2": 1,
+              "quantityMeet3": 1,
+              "quantityMeet4": 1,
+              "quantityMeet5": 1,
+              "quantityMeet6": 1,
+              "quantityMeet7": 1,
+              "quantityMeet8": 1,
+              "quantityMeet9": 1,
+              "quantityMeet10": 1,
+              "quantityMeet11": 1,
+              "quantityMeet12": 1,
+              "quantityMeet13": 1,
+              "quantityMeet14": 1,
+              "quantityMeet15": 1,
+              "quantityMeet16": 1,
+              "quantityMeet17": 1,
+              "quantityMeet18": 1,
+              "quantityMeet19": 1,
+              "quantityMeet20": 1,
+              "quantityMeet21": 1,
+              "quantityMeet22": 1,
+              "quantityMeet23": 1,
+              "quantityMeet24": 1,
+              "quantityMeet25": 1,
+              "quantityMeet26": 1,
+              "quantityMeet27": 1,
+              "quantityMeet28": 1,
+              "quantityMeet29": 1,
+              "quantityMeet30": 1,
+              "quantityMeet31": 1
+            }
+          ]
+        },
+        "response": {
+          "code": 200,
+          "data": {
+            "apiName": "supplier_employee",
+            "batchNo": "supplierEmployee_1766466420_44589",
+            "totalGet": 74,
+            "totalSave": 74,
+            "totalError": 0
+          },
+          "message": "操作成功"
+        }
+      }
+    ]
+  }
+}

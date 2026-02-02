@@ -1,0 +1,70 @@
+{
+  "code": 200,
+  "msg": "OK",
+  "data": {
+    "total": 1,
+    "list": [
+      {
+        "id": 2417,
+        "updated_at": "2025-12-22T14:45:01Z",
+        "created_at": "2025-12-22T14:45:01Z",
+        "user_id": 1,
+        "user": {
+          "id": 1,
+          "updated_at": "2025-12-23T04:49:40Z",
+          "created_at": "2025-12-08T05:27:33Z",
+          "username": "admin",
+          "nickname": "admin",
+          "email": "xxx.imotion.ai",
+          "avatar_url": "",
+          "is_super": true,
+          "roles": null,
+          "permissions": null,
+          "state": 0,
+          "err_login_count": 0,
+          "err_login_at": 0
+        },
+        "status": "failure",
+        "endpoint": "supplierProOeeAchievementRate",
+        "payload": {
+          "list": [
+            {
+              "rate": 0,
+              "plantId": "1000",
+              "dateTime": "",
+              "deviceId": "NA",
+              "plantName": "苏州知行工厂",
+              "stationId": "10000020",
+              "workShift": "",
+              "deviceName": "NA",
+              "workshopId": "",
+              "stationName": "PACKING01",
+              "rateTagValue": 0,
+              "supplierCode": "9GE",
+              "supplierName": "知行汽车科技（苏州）股份有限公司",
+              "workshopName": "",
+              "manufactureNo": "5000741",
+              "cheryProductNo": "",
+              "productBatchNo": "",
+              "statisticalTime": "0001-01-01 00:00:00",
+              "vendorProductNo": "IMBV21000267",
+              "cheryProductName": "",
+              "productionLineId": "10004",
+              "vendorProductName": "IMBV21000267",
+              "productionLineName": "组装-IDC线"
+            }
+          ],
+          "total": 1,
+          "batchNo": "supplierProOeeAchievementRate_1766414700_310055",
+          "pageNum": 1,
+          "pageSize": 960
+        },
+        "response": {
+          "code": 500,
+          "data": null,
+          "message": "车间代码[workshopId], 必填字段的值不能为空！"
+        }
+      }
+    ]
+  }
+}

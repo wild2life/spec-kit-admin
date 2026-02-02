@@ -1,0 +1,432 @@
+openapi: 3.0.0
+info:
+  title: Modification Rules API
+  version: 1.0.0
+  description: API for managing modification rules that automatically evaluate and modify data submissions. Only accessible to system administrators.
+
+servers:
+  - url: https://edi.imotion.ai/api/v1
+    description: Production server
+
+paths:
+  /modification-rules:
+    get:
+      summary: List modification rules
+      description: Retrieve paginated list of modification rules with filtering support. Only accessible to system administrators.
+      operationId: listModificationRules
+      tags:
+        - Modification Rules
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+          description: Page number (1-based)
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+          description: Number of records per page
+        - name: endpoint
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Filter by endpoint identifier
+        - name: enabled
+          in: query
+          required: false
+          schema:
+            type: boolean
+          description: Filter by enabled status
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModificationRulesResponse'
+        '401':
+          description: Unauthorized (not a system administrator)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden (insufficient permissions)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    post:
+      summary: Create a new modification rule
+      description: Create a new modification rule for automatic data evaluation. Only accessible to system administrators.
+      operationId: createModificationRule
+      tags:
+        - Modification Rules
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateRuleRequest'
+      responses:
+        '200':
+          description: Rule created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModificationRuleResponse'
+        '400':
+          description: Bad request (invalid rule data)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized (not a system administrator)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden (insufficient permissions)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /modification-rules/{endpoint}:
+    put:
+      summary: Update a modification rule
+      description: Update an existing modification rule. The endpoint field cannot be modified. Only accessible to system administrators.
+      operationId: updateModificationRule
+      tags:
+        - Modification Rules
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: endpoint
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Endpoint identifier of the rule to update (cannot be modified)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateRuleRequest'
+      responses:
+        '200':
+          description: Rule updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModificationRuleResponse'
+        '400':
+          description: Bad request (invalid rule data or attempt to modify endpoint)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized (not a system administrator)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden (insufficient permissions)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Rule not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    delete:
+      summary: Delete a modification rule
+      description: Delete an existing modification rule. Only accessible to system administrators.
+      operationId: deleteModificationRule
+      tags:
+        - Modification Rules
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: endpoint
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Endpoint identifier of the rule to delete
+      responses:
+        '200':
+          description: Rule deleted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+        '401':
+          description: Unauthorized (not a system administrator)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden (insufficient permissions)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Rule not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+    ModificationRulesResponse:
+      type: object
+      required:
+        - code
+        - msg
+        - data
+      properties:
+        code:
+          type: integer
+          description: Response code (200 for success)
+          example: 200
+        msg:
+          type: string
+          description: Response message
+          example: "OK"
+        data:
+          type: object
+          required:
+            - total
+            - list
+          properties:
+            total:
+              type: integer
+              description: Total number of rules matching filter
+              minimum: 0
+              example: 1
+            list:
+              type: array
+              items:
+                $ref: '#/components/schemas/ModificationRule'
+
+    ModificationRule:
+      type: object
+      required:
+        - id
+        - endpoint
+        - rules
+        - enabled
+        - created_at
+        - updated_at
+      properties:
+        id:
+          type: integer
+          description: Unique identifier for the rule
+          example: 1
+        endpoint:
+          type: string
+          description: API endpoint identifier this rule applies to (immutable after creation)
+          example: "supplierProMaterialStock"
+        rules:
+          type: object
+          description: Rule definition object
+          required:
+            - modifications
+          properties:
+            modifications:
+              type: array
+              description: Array of modification rules
+              items:
+                $ref: '#/components/schemas/Modification'
+        enabled:
+          type: boolean
+          description: Whether the rule is active
+          example: true
+        created_at:
+          type: string
+          format: date-time
+          description: ISO 8601 timestamp when rule was created
+          example: "2025-12-18T06:50:08Z"
+        updated_at:
+          type: string
+          format: date-time
+          description: ISO 8601 timestamp when rule was last updated
+          example: "2025-12-18T06:50:08Z"
+
+    Modification:
+      type: object
+      required:
+        - field
+        - value
+        - condition
+      properties:
+        field:
+          type: string
+          description: Field name to modify
+          example: "checkResult"
+        value:
+          description: New value to set (can be any type)
+          example: "OK"
+        condition:
+          type: string
+          description: Condition expression (e.g., "checkResult == 'NG'")
+          example: "checkResult == 'NG'"
+
+    CreateRuleRequest:
+      type: object
+      required:
+        - endpoint
+        - rules
+        - enabled
+      properties:
+        endpoint:
+          type: string
+          description: API endpoint identifier this rule applies to
+          example: "supplierProMaterialStock"
+        rules:
+          type: object
+          description: Rule definition object
+          required:
+            - modifications
+          properties:
+            modifications:
+              type: array
+              description: Array of modification rules
+              items:
+                $ref: '#/components/schemas/Modification'
+        enabled:
+          type: boolean
+          description: Whether the rule is active
+          example: true
+
+    UpdateRuleRequest:
+      type: object
+      required:
+        - rules
+        - enabled
+      properties:
+        rules:
+          type: object
+          description: Rule definition object
+          required:
+            - modifications
+          properties:
+            modifications:
+              type: array
+              description: Array of modification rules
+              items:
+                $ref: '#/components/schemas/Modification'
+        enabled:
+          type: boolean
+          description: Whether the rule is active
+          example: true
+      description: Note: endpoint field is NOT included - it cannot be modified and comes from URL path
+
+    ModificationRuleResponse:
+      type: object
+      required:
+        - code
+        - msg
+        - data
+      properties:
+        code:
+          type: integer
+          description: Response code (200 for success)
+          example: 200
+        msg:
+          type: string
+          description: Response message
+          example: "OK"
+        data:
+          $ref: '#/components/schemas/ModificationRule'
+
+    SuccessResponse:
+      type: object
+      required:
+        - code
+        - msg
+      properties:
+        code:
+          type: integer
+          description: Response code (200 for success)
+          example: 200
+        msg:
+          type: string
+          description: Response message
+          example: "OK"
+
+    ErrorResponse:
+      type: object
+      required:
+        - code
+      properties:
+        code:
+          type: integer
+          description: Error code (non-zero)
+        msg:
+          type: string
+          description: Error message
+        message:
+          type: string
+          description: Alternative error message field
+        error:
+          type: string
+          description: Detailed error information
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT token for authentication (system administrator role required)

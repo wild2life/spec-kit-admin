@@ -1,0 +1,49 @@
+{
+  "title": "Material Master Data",
+  "audits": "Review Log",
+  "filters": {
+    "user": "User",
+    "status": "Submission Status",
+    "timeRange": "Time Range"
+  },
+  "table": {
+    "id": "ID",
+    "user": "User",
+    "userId": "User ID",
+    "username": "Username",
+    "status": "Status",
+    "endpoint": "Endpoint",
+    "payload": "Payload",
+    "response": "Response",
+    "originalPayload": "Original Payload",
+    "modifiedPayload": "Modified Payload",
+    "createdAt": "Created At",
+    "updatedAt": "Updated At",
+    "submittedAt": "Submitted At",
+    "actions": "Actions",
+    "type": "Type",
+    "mpnCode": "MPN Code",
+    "mpnName": "MPN Name",
+    "plantId": "Plant ID",
+    "dateTime": "Date Time",
+    "launched": "Launched",
+    "oemModel": "OEM Model",
+    "plantName": "Plant Name",
+    "validDays": "Valid Days",
+    "supplierCode": "Supplier Code",
+    "supplierName": "Supplier Name",
+    "cheryProductNo": "Chery Product No",
+    "oemProjectName": "OEM Project Name",
+    "procurementType": "Procurement Type",
+    "vendorProductNo": "Vendor Product No",
+    "cheryProductName": "Chery Product Name",
+    "vendorProductName": "Vendor Product Name",
+    "oemHardwareRevision": "OEM Hardware Revision",
+    "oemSoftwareRevision": "OEM Software Revision",
+    "vendorHardwareRevision": "Vendor Hardware Revision"
+  },
+  "submitSuccess": "Submitted successfully",
+  "errors": {
+    "invalidJson": "Invalid JSON format"
+  }
+}

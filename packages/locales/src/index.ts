@@ -1,17 +1,30 @@
-import type { App } from 'vue';
-
-import { i18n, loadLocaleMessages } from './i18n';
-
-import type { LocaleSetupOptions } from './typing';
+import {
+  i18n,
+  loadLocaleMessages,
+  loadLocalesMap,
+  loadLocalesMapFromDir,
+  setupI18n,
+} from './i18n';
 
 const $t = i18n.global.t;
+const $te = i18n.global.te;
 
-async function setupI18n(app: App, options: LocaleSetupOptions = {}) {
-  const { defaultLocale = 'zh-CN' } = options;
-  app.use(i18n);
-  await loadLocaleMessages(defaultLocale);
-}
-
-export { $t, loadLocaleMessages, setupI18n };
+export {
+  $t,
+  $te,
+  i18n,
+  loadLocaleMessages,
+  loadLocalesMap,
+  loadLocalesMapFromDir,
+  setupI18n,
+};
+export {
+  type ImportLocaleFn,
+  type LocaleSetupOptions,
+  type SupportedLanguagesType,
+} from './typing';
 export type { CompileError } from '@intlify/core-base';
+
 export { useI18n } from 'vue-i18n';
+
+export type { Locale } from 'vue-i18n';

@@ -2,14 +2,26 @@ node_modules
 .DS_Store
 dist
 dist-ssr
+dist.zip
+dist.tar
+dist.war
+.nitro
+.output
+*-dist.zip
+*-dist.tar
+*-dist.war
 coverage
 *.local
+**/.vitepress/cache
 .cache
 .turbo
+.temp
+dev-dist
 .stylelintcache
 yarn.lock
 package-lock.json
 .VSCodeCounter
+**/backend-mock/data
 
 # local env files
 .env.local
@@ -36,3 +48,4 @@ vite.config.ts.*
 *.njsproj
 *.sln
 *.sw?
+.history

@@ -1,0 +1,42 @@
+{
+  "filters": {
+    "user": "User",
+    "status": "Submission Status",
+    "timeRange": "Time Range"
+  },
+  "table": {
+    "id": "ID",
+    "userId": "User ID",
+    "username": "Username",
+    "status": "Status",
+    "endpoint": "Endpoint",
+    "payload": "Payload",
+    "response": "Response",
+    "createdAt": "Created At",
+    "updatedAt": "Updated At",
+    "businessId": "Business Unit ID",
+    "businessName": "Business Unit",
+    "type": "Data Type",
+    "fileName": "File Name",
+    "fileUrl": "File URL",
+    "supplierCode": "Supplier Code",
+    "supplierName": "Supplier Name",
+    "productionLineId": "Production Line ID",
+    "productionLineName": "Production Line Name",
+    "stationId": "Station ID",
+    "stationName": "Station Name",
+    "cheryProductNo": "Chery Product No",
+    "cheryProductName": "Chery Product Name",
+    "vendorProductNo": "Vendor Product No",
+    "vendorProductName": "Vendor Product Name",
+    "vendorProductSn": "Vendor Product Serial Number",
+    "deviceId": "Device ID",
+    "deviceName": "Device Name",
+    "dateTime": "Generation Time",
+    "createByUser": "Created By User",
+    "dataSource": "Data Source",
+    "createTime": "Create Time",
+    "updateByUser": "Updated By User",
+    "updateTime": "Update Time"
+  }
+}

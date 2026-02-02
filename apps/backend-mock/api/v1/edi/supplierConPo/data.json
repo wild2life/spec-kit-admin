@@ -1,0 +1,40 @@
+{
+  "code": 200,
+  "msg": "OK",
+  "data": {
+    "total": 0,
+    "list": [
+      {
+        "payload": {
+          "batchNo": "",
+          "total": 1,
+          "pageSize": 1000,
+          "pageNum": 1,
+          "list": [
+            {
+              "supplierCode": "",
+              "purchaseOrder": "",
+              "serialNumber": "",
+              "quantityMeet": 1,
+              "feedbackResults": "",
+              "ventureType": "",
+              "ventureSpecific": "",
+              "measures": ""
+            }
+          ]
+        },
+        "response": {
+          "code": 200,
+          "data": {
+            "apiName": "supplier_employee",
+            "batchNo": "supplierEmployee_1766466420_44589",
+            "totalGet": 74,
+            "totalSave": 74,
+            "totalError": 0
+          },
+          "message": "操作成功"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,270 @@
+openapi: 3.0.0
+info:
+  title: SupplierConMmrp Submit API
+  version: 1.0.0
+  description: API endpoint for submitting supplierConMmrp review form data
+
+servers:
+  - url: https://edi.imotion.ai/api/v1
+    description: Production server
+  - url: http://localhost:3000/api/v1
+    description: Development server (mock)
+
+paths:
+  /edi/supplierConMmrp/submit:
+    post:
+      summary: Submit supplierConMmrp review form data
+      description: |
+        Submit form data for supplierConMmrp review. The payload contains a data array
+        with supplier feedback information including supplier code, material code, plant ID,
+        feedback results, risk information (when applicable), and monthly quantity meet data.
+      operationId: submitSupplierConMmrp
+      tags:
+        - SupplierConMmrp
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SupplierConMmrpSubmitRequest'
+            example:
+              data:
+                - supplierCode: "9GE"
+                  releaseEdition: "2025121301"
+                  materialCode: "IMBV21000262"
+                  plantId: "1000"
+                  feedbackResults: "1"
+                  ventureType: "生产节拍不足"
+                  ventureSpecific: "生产节拍无法满足峰值需求"
+                  measures: "增加生产线，延长工作时间"
+                  startMonth: "2025-08"
+                  quantityMeet1: 0
+                  quantityMeet2: 0
+                  quantityMeet3: 20
+                  quantityMeet4: 1
+                  quantityMeet5: 0
+                  quantityMeet6: 2
+                  quantityMeet7: 12
+                  quantityMeet8: 0
+                  quantityMeet9: 0
+                  quantityMeet10: 60
+                  quantityMeet11: 0
+                  quantityMeet12: 0
+      responses:
+        '200':
+          description: Successful submission
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SupplierConMmrpSubmitResponse'
+              example:
+                code: 200
+                msg: "OK"
+                data:
+                  id: 26
+                  status: "approved"
+                  updated_at: "2025-12-24T02:57:15Z"
+                  message: "Review submitted successfully"
+        '400':
+          description: Bad request (validation errors)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                code: 400
+                msg: "Bad Request"
+                error: "Validation failed"
+                message: "supplierCode is required"
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Review record not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+    SupplierConMmrpSubmitRequest:
+      type: object
+      required:
+        - data
+      properties:
+        data:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/SupplierConMmrpFormItem'
+    
+    SupplierConMmrpFormItem:
+      type: object
+      required:
+        - supplierCode
+        - releaseEdition
+        - materialCode
+        - plantId
+        - feedbackResults
+        - startMonth
+        - quantityMeet1
+        - quantityMeet2
+        - quantityMeet3
+        - quantityMeet4
+        - quantityMeet5
+        - quantityMeet6
+        - quantityMeet7
+        - quantityMeet8
+        - quantityMeet9
+        - quantityMeet10
+        - quantityMeet11
+        - quantityMeet12
+      properties:
+        supplierCode:
+          type: string
+          description: Supplier code
+          example: "9GE"
+        releaseEdition:
+          type: string
+          description: Release edition from M+6 month material requirement plan
+          example: "2025121301"
+        materialCode:
+          type: string
+          description: Chery part number
+          example: "IMBV21000262"
+        plantId:
+          type: string
+          description: Plant code
+          example: "1000"
+        feedbackResults:
+          type: string
+          enum: ["0", "1"]
+          description: |
+            Feedback results:
+            - "0": No exception (can meet peak demand)
+            - "1": Exception
+          example: "1"
+        ventureType:
+          type: string
+          enum: ["生产节拍不足", "人员不足", "原材料不足", "设备异常", "其他"]
+          description: Risk type (required when feedbackResults = "1")
+          example: "生产节拍不足"
+        ventureSpecific:
+          type: string
+          description: Specific risk description (required when feedbackResults = "1")
+          example: "生产节拍无法满足峰值需求"
+        measures:
+          type: string
+          description: Countermeasure description (required when feedbackResults = "1")
+          example: "增加生产线，延长工作时间"
+        startMonth:
+          type: string
+          pattern: '^\d{4}-\d{2}$'
+          description: Start month in yyyy-MM format
+          example: "2025-08"
+        quantityMeet1:
+          type: number
+          description: Quantity meet for start month
+          example: 0
+        quantityMeet2:
+          type: number
+          description: Quantity meet for month +1
+          example: 0
+        quantityMeet3:
+          type: number
+          description: Quantity meet for month +2
+          example: 20
+        quantityMeet4:
+          type: number
+          description: Quantity meet for month +3
+          example: 1
+        quantityMeet5:
+          type: number
+          description: Quantity meet for month +4
+          example: 0
+        quantityMeet6:
+          type: number
+          description: Quantity meet for month +5
+          example: 2
+        quantityMeet7:
+          type: number
+          description: Quantity meet for month +6
+          example: 12
+        quantityMeet8:
+          type: number
+          description: Quantity meet for month +7
+          example: 0
+        quantityMeet9:
+          type: number
+          description: Quantity meet for month +8
+          example: 0
+        quantityMeet10:
+          type: number
+          description: Quantity meet for month +9
+          example: 60
+        quantityMeet11:
+          type: number
+          description: Quantity meet for month +10
+          example: 0
+        quantityMeet12:
+          type: number
+          description: Quantity meet for month +11
+          example: 0
+    
+    SupplierConMmrpSubmitResponse:
+      type: object
+      properties:
+        code:
+          type: integer
+          example: 200
+        msg:
+          type: string
+          example: "OK"
+        data:
+          type: object
+          properties:
+            id:
+              type: integer
+              description: Review record ID
+              example: 26
+            status:
+              type: string
+              enum: ["approved", "pending"]
+              example: "approved"
+            updated_at:
+              type: string
+              format: date-time
+              example: "2025-12-24T02:57:15Z"
+            message:
+              type: string
+              example: "Review submitted successfully"
+    
+    ErrorResponse:
+      type: object
+      properties:
+        code:
+          type: integer
+          example: 400
+        msg:
+          type: string
+          example: "Bad Request"
+        error:
+          type: string
+          example: "Validation failed"
+        message:
+          type: string
+          example: "supplierCode is required"
+        data:
+          type: object
+          nullable: true
+

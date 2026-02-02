@@ -1,0 +1,54 @@
+{
+  "title": "M+6月物料需求计划风险明细",
+  "audits": "审查日志",
+  "reviews": "人工审查",
+  "filters": {
+    "user": "用户",
+    "status": "提交状态",
+    "timeRange": "时间范围"
+  },
+  "table": {
+    "id": "ID",
+    "user": "用户",
+    "userId": "用户ID",
+    "username": "用户名",
+    "status": "状态",
+    "endpoint": "端点",
+    "payload": "请求数据",
+    "response": "响应数据",
+    "originalPayload": "原始数据",
+    "modifiedPayload": "修改数据",
+    "createdAt": "创建时间",
+    "updatedAt": "更新时间",
+    "actions": "操作",
+    "edit": "编辑",
+    "supplierCode": "供应商代码",
+    "releaseEdition": "需求发布版次",
+    "materialCode": "奇瑞零件号",
+    "plantId": "工厂代码",
+    "feedbackResults": "反馈结果",
+    "ventureType": "风险类型",
+    "ventureSpecific": "具体风险",
+    "measures": "应对措施",
+    "startMonth": "起始月份",
+    "quantityMeet1": "满足数量1",
+    "quantityMeet2": "满足数量2",
+    "quantityMeet3": "满足数量3",
+    "quantityMeet4": "满足数量4",
+    "quantityMeet5": "满足数量5",
+    "quantityMeet6": "满足数量6",
+    "quantityMeet7": "满足数量7",
+    "quantityMeet8": "满足数量8",
+    "quantityMeet9": "满足数量9",
+    "quantityMeet10": "满足数量10",
+    "quantityMeet11": "满足数量11",
+    "quantityMeet12": "满足数量12"
+  },
+  "form": {
+    "validationError": "请检查表单是否填写完整"
+  },
+  "submitSuccess": "提交成功",
+  "errors": {
+    "invalidJson": "无效的 JSON 格式"
+  }
+}

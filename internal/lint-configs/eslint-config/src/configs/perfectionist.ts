@@ -1,13 +1,14 @@
 import type { Linter } from 'eslint';
 
-export async function perfectionist(): Promise<Linter.FlatConfig[]> {
-  const [perfectionistNatural] = await Promise.all([
-    // @ts-expect-error - no types
-    import('eslint-plugin-perfectionist/configs/recommended-natural'),
-  ] as const);
+import { interopDefault } from '../util';
+
+export async function perfectionist(): Promise<Linter.Config[]> {
+  const perfectionistPlugin = await interopDefault(
+    import('eslint-plugin-perfectionist'),
+  );
 
   return [
-    perfectionistNatural,
+    perfectionistPlugin.configs['recommended-natural'],
     {
       rules: {
         'perfectionist/sort-exports': [
@@ -20,38 +21,46 @@ export async function perfectionist(): Promise<Linter.FlatConfig[]> {
         'perfectionist/sort-imports': [
           'error',
           {
-            'custom-groups': {
+            customGroups: {
               type: {
-                vben: 'vue',
-                vue: ['vue', 'vue-*', '@vue*'],
+                'vben-core-type': ['^@vben-core/.+'],
+                'vben-type': ['^@vben/.+'],
+                'vue-type': ['^vue$', '^vue-.+', '^@vue/.+'],
               },
               value: {
-                vben: 'vben',
-                vue: ['@vben-*', '@vben-core/*'],
+                vben: ['^@vben/.+'],
+                'vben-core': ['^@vben-core/.+'],
+                vue: ['^vue$', '^vue-.+', '^@vue/.+'],
               },
             },
+            environment: 'node',
             groups: [
-              'side-effect',
-              'type',
-              'vue',
+              ['external-type', 'builtin-type', 'type'],
+              'vue-type',
+              'vben-type',
+              'vben-core-type',
+              ['parent-type', 'sibling-type', 'index-type'],
+              ['internal-type'],
               'builtin',
+              'vue',
               'vben',
+              'vben-core',
               'external',
-              'internal-type',
               'internal',
               ['parent', 'sibling', 'index'],
+              'side-effect',
+              'side-effect-style',
               'style',
               'object',
               'unknown',
-              'type',
-              ['parent-type', 'sibling-type', 'index-type'],
             ],
-            'internal-pattern': ['@/layouts/**', '@/router/**', '@/views/**'],
-            'newlines-between': 'always',
+            internalPattern: ['^#/.+'],
+            newlinesBetween: 'always',
             order: 'asc',
             type: 'natural',
           },
         ],
+        'perfectionist/sort-modules': 'off',
         'perfectionist/sort-named-exports': [
           'error',
           {
@@ -60,21 +69,19 @@ export async function perfectionist(): Promise<Linter.FlatConfig[]> {
           },
         ],
         'perfectionist/sort-objects': [
-          'error',
+          'off',
           {
-            'custom-groups': {
+            customGroups: {
               items: 'items',
               list: 'list',
               children: 'children',
             },
             groups: ['unknown', 'items', 'list', 'children'],
-            'ignore-pattern': ['children'],
+            ignorePattern: ['children'],
             order: 'asc',
-            'partition-by-comment': 'Part:**',
             type: 'natural',
           },
         ],
-        'perfectionist/sort-vue-attributes': 'off',
       },
     },
   ];

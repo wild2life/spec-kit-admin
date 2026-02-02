@@ -1,11 +1,10 @@
 {
   "name": "@vben/vsh",
-  "version": "0.1.0",
+  "version": "5.5.9",
   "private": true,
-  "type": "module",
   "license": "MIT",
+  "type": "module",
   "scripts": {
-    "#build": "pnpm unbuild",
     "stub": "pnpm unbuild --stub"
   },
   "files": [
@@ -16,9 +15,6 @@
   },
   "main": "./dist/index.mjs",
   "module": "./dist/index.mjs",
-  "imports": {
-    "#*": "./src/*"
-  },
   "exports": {
     ".": {
       "default": "./dist/index.mjs"
@@ -27,9 +23,9 @@
   },
   "dependencies": {
     "@vben/node-utils": "workspace:*",
-    "cac": "^6.7.14",
-    "circular-dependency-scanner": "^2.2.2",
-    "depcheck": "^1.4.7",
-    "publint": "^0.2.8"
+    "cac": "catalog:",
+    "circular-dependency-scanner": "catalog:",
+    "depcheck": "catalog:",
+    "publint": "catalog:"
   }
 }

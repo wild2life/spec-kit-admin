@@ -6,10 +6,11 @@ import {
   colors,
   consola,
   findMonorepoRoot,
-  fs,
   getPackages,
   gitAdd,
+  outputJSON,
   prettierFormat,
+  toPosixPath,
 } from '@vben/node-utils';
 
 const CODE_WORKSPACE_FILE = join('vben-admin.code-workspace');
@@ -29,7 +30,7 @@ async function createCodeWorkspace({
     const { dir, packageJson } = pkg;
     return {
       name: packageJson.name,
-      path: relative(rootDir, dir),
+      path: toPosixPath(relative(rootDir, dir)),
     };
   });
 
@@ -37,7 +38,7 @@ async function createCodeWorkspace({
 
   const monorepoRoot = findMonorepoRoot();
   const outputPath = join(monorepoRoot, CODE_WORKSPACE_FILE);
-  await fs.outputJSON(outputPath, { folders }, { encoding: 'utf8', spaces });
+  await outputJSON(outputPath, { folders }, spaces);
 
   await prettierFormat(outputPath);
   if (autoCommit) {

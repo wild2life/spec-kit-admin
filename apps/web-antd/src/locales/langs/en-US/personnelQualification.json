@@ -1,0 +1,42 @@
+{
+  "filters": {
+    "user": "User",
+    "status": "Submission Status",
+    "timeRange": "Time Range"
+  },
+  "table": {
+    "id": "ID",
+    "userId": "User ID",
+    "username": "Username",
+    "status": "Status",
+    "endpoint": "Endpoint",
+    "payload": "Payload",
+    "response": "Response",
+    "createdAt": "Created At",
+    "updatedAt": "Updated At",
+    "supplierCode": "Supplier Code",
+    "supplierName": "Supplier Name",
+    "plantId": "Plant ID",
+    "plantName": "Plant Name",
+    "workshopId": "Workshop ID",
+    "workshopName": "Workshop Name",
+    "productionLineId": "Production Line ID",
+    "productionLineName": "Production Line Name",
+    "stationId": "Station ID",
+    "stationName": "Station Name",
+    "operatorId": "Operator ID",
+    "operatorName": "Operator Name",
+    "haveQuantity": "Have Qualification",
+    "dataUpdateTime": "Data Update Time",
+    "createTime": "Create Time",
+    "updateTime": "Update Time",
+    "createByUser": "Created By User",
+    "positionId": "Position ID",
+    "updateByUser": "Updated By User",
+    "positionName": "Position Name",
+    "qualificationLevel": "Qualification Level",
+    "checkInTime": "Check In Time",
+    "checkOutTime": "Check Out Time",
+    "dataSource": "Data Source"
+  }
+}

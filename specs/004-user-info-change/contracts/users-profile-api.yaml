@@ -1,0 +1,156 @@
+openapi: 3.0.3
+info:
+  title: User Profile API
+  description: API endpoint for retrieving user profile information
+  version: 1.0.0
+  contact:
+    name: API Support
+    url: https://edi.imotion.ai
+
+servers:
+  - url: https://edi.imotion.ai/api/v1
+    description: Production server
+  - url: http://localhost:3000/api/v1
+    description: Development server
+
+paths:
+  /users/profile:
+    get:
+      summary: Get user profile information
+      description: |
+        Retrieves the authenticated user's profile information including 
+        user identification, personal details, roles, and preferences.
+        
+        This endpoint replaces the previous `/user/info` endpoint.
+        Authentication is required via Bearer token in the Authorization header.
+      operationId: getUserProfile
+      tags:
+        - User
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Successful response with user profile information
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserInfo'
+              example:
+                userId: "1"
+                username: "admin"
+                realName: "Administrator"
+                avatar: "/avatar/admin.jpg"
+                roles:
+                  - "admin"
+                  - "user"
+                desc: "System administrator"
+                homePath: "/dashboard"
+                token: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJpbW90aW9uIiwiZXhwIjoxNzY1NDM4NzIzLCJuYmYiOjE3NjQ4MzI5MjMsImlhdCI6MTc2NDgzMzkyMywiQnVmZmVyVGltZSI6MCwiSUQiOjEsIlVzZXJuYW1lIjoiYWRtaW4iLCJOaWNrbmFtZSI6ImFkbWluIiwiSXNTdXBlckFkbWluIjp0cnVlLCJQZXJtaXNzaW9ucyI6bnVsbCwiUm9sZXMiOm51bGx9.14j9b6IEz6LGrW9eMS0qn0b-M3rQYf4xPf9_bbcuMDc"
+        '401':
+          description: Unauthorized - Invalid or missing authentication token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: "Unauthorized"
+                message: "Invalid or expired token"
+                statusCode: 401
+        '404':
+          description: Not Found - Endpoint not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: "Not Found"
+                message: "Endpoint /users/profile not found"
+                statusCode: 404
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: "Internal Server Error"
+                message: "An unexpected error occurred"
+                statusCode: 500
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT token obtained from login endpoint
+
+  schemas:
+    UserInfo:
+      type: object
+      required:
+        - userId
+        - username
+        - realName
+        - avatar
+        - desc
+        - homePath
+        - token
+      properties:
+        userId:
+          type: string
+          description: Unique identifier for the user account
+          example: "1"
+        username:
+          type: string
+          description: Username used for login authentication
+          example: "admin"
+        realName:
+          type: string
+          description: Display name shown in the user interface
+          example: "Administrator"
+        avatar:
+          type: string
+          description: URL or path to user's avatar image
+          example: "/avatar/admin.jpg"
+        roles:
+          type: array
+          items:
+            type: string
+          description: Array of role identifiers for role-based access control
+          example:
+            - "admin"
+            - "user"
+        desc:
+          type: string
+          description: User description or biography text
+          example: "System administrator"
+        homePath:
+          type: string
+          description: Default route path to redirect user after successful login
+          example: "/dashboard"
+        token:
+          type: string
+          description: JWT access token for authenticated API requests
+          example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+
+    Error:
+      type: object
+      required:
+        - error
+        - message
+        - statusCode
+      properties:
+        error:
+          type: string
+          description: Error type or code
+          example: "Unauthorized"
+        message:
+          type: string
+          description: Human-readable error message
+          example: "Invalid or expired token"
+        statusCode:
+          type: integer
+          description: HTTP status code
+          example: 401
+

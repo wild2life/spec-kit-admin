@@ -1,0 +1,54 @@
+{
+  "title": "M+6 Month Material Requirement Plan Risk Details",
+  "audits": "Audit Log",
+  "reviews": "Manual Review",
+  "filters": {
+    "user": "User",
+    "status": "Submission Status",
+    "timeRange": "Time Range"
+  },
+  "table": {
+    "id": "ID",
+    "user": "User",
+    "userId": "User ID",
+    "username": "Username",
+    "status": "Status",
+    "endpoint": "Endpoint",
+    "payload": "Request Data",
+    "response": "Response Data",
+    "originalPayload": "Original Data",
+    "modifiedPayload": "Modified Data",
+    "createdAt": "Creation Time",
+    "updatedAt": "Update Time",
+    "actions": "Actions",
+    "edit": "Edit",
+    "supplierCode": "Supplier Code",
+    "releaseEdition": "Requirement Release Edition",
+    "materialCode": "Chery Part Number",
+    "plantId": "Plant Code",
+    "feedbackResults": "Feedback Results",
+    "ventureType": "Risk Type",
+    "ventureSpecific": "Specific Risk",
+    "measures": "Countermeasures",
+    "startMonth": "Start Month",
+    "quantityMeet1": "Quantity Meet 1",
+    "quantityMeet2": "Quantity Meet 2",
+    "quantityMeet3": "Quantity Meet 3",
+    "quantityMeet4": "Quantity Meet 4",
+    "quantityMeet5": "Quantity Meet 5",
+    "quantityMeet6": "Quantity Meet 6",
+    "quantityMeet7": "Quantity Meet 7",
+    "quantityMeet8": "Quantity Meet 8",
+    "quantityMeet9": "Quantity Meet 9",
+    "quantityMeet10": "Quantity Meet 10",
+    "quantityMeet11": "Quantity Meet 11",
+    "quantityMeet12": "Quantity Meet 12"
+  },
+  "form": {
+    "validationError": "Please check if the form is completely filled out."
+  },
+  "submitSuccess": "Submission Successful",
+  "errors": {
+    "invalidJson": "Invalid JSON Format"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "title": "供应商成品库存",
+  "audits": "审查日志",
+  "filters": {
+    "user": "用户",
+    "status": "提交状态",
+    "timeRange": "时间范围"
+  },
+  "table": {
+    "id": "ID",
+    "user": "用户",
+    "userId": "用户ID",
+    "username": "用户名",
+    "status": "状态",
+    "endpoint": "端点",
+    "payload": "请求数据",
+    "response": "响应数据",
+    "originalPayload": "原始数据",
+    "modifiedPayload": "修改数据",
+    "createdAt": "创建时间",
+    "updatedAt": "更新时间",
+    "actions": "操作",
+    "dataUpdateTime": "库存时间",
+    "inventoryStatus": "库存状态",
+    "materialCode": "零件号",
+    "materialDescription": "零件名称",
+    "materialType": "零件类型",
+    "productionCycle": "生产/采购周期",
+    "quantityCurrent": "当前库存数量",
+    "quantityPlan": "在途数量",
+    "safetyStock": "安全库存",
+    "supplierBatch": "批次号",
+    "supplierCode": "供应商代码",
+    "supplierName": "供应商名称",
+    "supplieryxqDate": "有效期截止日期"
+  },
+  "submitSuccess": "提交成功",
+  "errors": {
+    "invalidJson": "无效的 JSON 格式"
+  }
+}

@@ -1,32 +1,22 @@
 {
   "name": "@vben/icons",
-  "version": "1.0.0",
-  "type": "module",
-  "license": "MIT",
+  "version": "5.5.9",
   "homepage": "https://github.com/vbenjs/vue-vben-admin",
+  "bugs": "https://github.com/vbenjs/vue-vben-admin/issues",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/vbenjs/vue-vben-admin.git",
     "directory": "packages/icons"
   },
-  "bugs": {
-    "url": "https://github.com/vbenjs/vue-vben-admin/issues"
-  },
-  "files": [
-    "dist"
-  ],
-  "main": "./src/index.ts",
-  "module": "./src/index.ts",
-  "imports": {
-    "#*": "./src/*"
-  },
+  "license": "MIT",
+  "type": "module",
   "exports": {
     ".": {
+      "types": "./src/index.ts",
       "default": "./src/index.ts"
     }
   },
   "dependencies": {
-    "@vben-core/iconify": "workspace:*",
-    "vue": "^3.4.27"
+    "@vben-core/icons": "workspace:*"
   }
 }

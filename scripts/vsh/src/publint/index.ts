@@ -4,14 +4,17 @@ import type { Result } from 'publint';
 import { basename, dirname, join } from 'node:path';
 
 import {
-  UNICODE,
   colors,
   consola,
+  ensureFile,
   findMonorepoRoot,
-  fs,
   generatorContentHash,
   getPackages,
+  outputJSON,
+  readJSON,
+  UNICODE,
 } from '@vben/node-utils';
+
 import { publint } from 'publint';
 import { formatMessage } from 'publint/utils';
 
@@ -55,8 +58,8 @@ function getCacheFile() {
 
 async function readCache(cacheFile: string) {
   try {
-    await fs.ensureFile(cacheFile);
-    return await fs.readJSON(cacheFile, { encoding: 'utf8' });
+    await ensureFile(cacheFile);
+    return await readJSON(cacheFile);
   } catch {
     return {};
   }
@@ -72,7 +75,7 @@ async function runPublint(files: string[], { check }: PubLintCommandOptions) {
   const results = await Promise.all(
     lintFiles.map(async (file) => {
       try {
-        const pkgJson = await fs.readJSON(file);
+        const pkgJson = await readJSON(file);
 
         if (pkgJson.private) {
           return null;
@@ -86,7 +89,7 @@ async function runPublint(files: string[], { check }: PubLintCommandOptions) {
 
         const publintResult: Result =
           cache?.[file]?.hash === hash
-            ? cache?.[file]?.result ?? []
+            ? (cache?.[file]?.result ?? [])
             : await publint({
                 level: 'suggestion',
                 pkgDir: dirname(file),
@@ -105,16 +108,16 @@ async function runPublint(files: string[], { check }: PubLintCommandOptions) {
     }),
   );
 
-  await fs.outputJSON(cacheFile, cache);
+  await outputJSON(cacheFile, cache);
   printResult(results, check);
 }
 
 function printResult(
-  results: Array<{
+  results: Array<null | {
     pkgJson: Record<string, number | string>;
     pkgPath: string;
     publintResult: Result;
-  } | null>,
+  }>,
   check?: boolean,
 ) {
   let errorCount = 0;
@@ -140,13 +143,13 @@ function printResult(
 
           break;
         }
+        case 'suggestion': {
+          suggestionsCount++;
+          break;
+        }
         case 'warning': {
           warningCount++;
 
-          break;
-        }
-        case 'suggestion': {
-          suggestionsCount++;
           break;
         }
         // No default
